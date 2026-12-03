@@ -113,6 +113,13 @@ ARG EBANO_VOZ_URL=http://127.0.0.1:5555
 COPY scripts/patch-voz-local.js /tmp/patch-voz-local.js
 RUN EBANO_VOZ_URL="${EBANO_VOZ_URL}" node /tmp/patch-voz-local.js
 
+# (1m) "Bienvenido" al abrir el comunicador. Chrome y Edge no dejan sonar la voz hasta el primer clic,
+# toque o tecla, y con la superposición puede no haber ninguno: si el audio está bloqueado se muestra
+# "Tocá la pantalla una vez para activar la voz" y el "Bienvenido" suena con ese primer toque. En
+# Comunicador Ebano (audio habilitado desde el arranque) suena enseguida. Va después de (1l).
+COPY scripts/patch-voz-bienvenida.js /tmp/patch-voz-bienvenida.js
+RUN node /tmp/patch-voz-bienvenida.js
+
 # (2) Entorno PROD + versión (la versión invalida el cache del service worker al actualizar)
 RUN sed -i "s/#ASTERICS_GRID_ENV#/PROD/g"            src/js/util/constants.js \
     && sed -i "s/#ASTERICS_GRID_VERSION#/${ASTERICS_VERSION}/g" src/js/util/constants.js \

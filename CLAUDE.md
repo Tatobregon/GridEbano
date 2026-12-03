@@ -117,7 +117,9 @@ los patches `.js` abortan si no encuentran su ancla):
    voces naturales de **Voces Ebano** (`patch-voz-local.js`, paso 1l): la URL del servicio de voz
    externo (`http://127.0.0.1:5555`) por defecto solo dentro de Comunicador Ebano, reintento si las
    voces arrancan después que el comunicador, voz del sistema si no responden, volumen respetado y la
-   voz elegida no se pierde.
+   voz elegida no se pierde. Y `patch-voz-bienvenida.js` (paso 1m): "Bienvenido" al entrar el
+   usuario; si el navegador tiene el audio bloqueado, antes el aviso "Tocá la pantalla una vez para
+   activar la voz".
 7. `node_modules/` y `.git/` se borran antes de copiar al nginx (no se publican).
 
 `Dockerfile.couchauth`: `patch-couchauth.js` (guard de registro) y `patch-admin-endpoints.js`
@@ -190,6 +192,11 @@ Runtime en `node:22-bookworm-slim`, usuario `node`.
   que no tenga regla. `ufw` queda inactivo después de cada reinicio (su servicio no arranca solo), así
   que `ufw status` no dice qué está expuesto: para eso hay que mirar el panel. No se activa `ufw` a
   propósito: no agrega protección y Docker se lo saltea igual.
+- **Chrome y Edge bloquean la voz hasta el primer clic, toque o tecla**: la voz del sistema da
+  `not-allowed` y el audio de las Voces Ebano queda suspendido. Con la superposición puede no haber
+  ningún clic. Comunicador Ebano lo evita con `--autoplay-policy=no-user-gesture-required` (en
+  `comunicador/MainForm.cs` del repo Mouse-Tracker); en los navegadores lo cubre el aviso de
+  `patch-voz-bienvenida.js`.
 
 ## Archivos
 
